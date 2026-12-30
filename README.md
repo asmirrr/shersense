@@ -2,6 +2,8 @@
 
 **Some shers are blue chips.**
 
+**Live site:** <https://asmirrr.github.io/shersense/>
+
 SherSense is a playful Urdu-poetry quant terminal. Ten classic couplets are listed like stocks on a very fictional exchange. A small six-factor model reads each verse, scores how it feels, sets a "fair" target price, and prints a synthetic price chart. You get 20,000 pretend ashrafis (ASH) and a trade ticket.
 
 No real money. No financial advice. Plenty of Ghalib.
@@ -18,7 +20,7 @@ No real money. No financial advice. Plenty of Ghalib.
 
 ## Run it
 
-You need Node.js 18 or newer. There are no dependencies to install.
+The live site runs on GitHub Pages, with no local setup. To run it on your own machine, you need Node.js 18 or newer. There are no dependencies to install.
 
 ```bash
 npm start
