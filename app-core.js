@@ -186,7 +186,7 @@ function getAsset(ticker) {
 }
 
 function selectedAsset() {
-  return state.selectedAsset || state.assets[0];
+  return getAsset(state.selected) || state.assets[0];
 }
 
 function maxAffordable(asset) {
