@@ -1,9 +1,10 @@
 /* ==========================================================================
    SherSense — styles entry
-   The visual system is split into four files for readability.
+   The visual system is split into small files for readability.
    ========================================================================== */
 
 @import url('./styles/base.css');
 @import url('./styles/terminal.css');
 @import url('./styles/desk.css');
+@import url('./styles/lab.css');
 @import url('./styles/method.css');
