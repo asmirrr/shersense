@@ -1,0 +1,15 @@
+{
+  "name": "shersense",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playful Urdu-poetry quant terminal: score couplets, watch a synthetic tape, and paper-trade shers.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check data.js && node --check engine.js && node --check app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
