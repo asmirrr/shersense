@@ -11,7 +11,7 @@ No real money. No financial advice. Plenty of Ghalib.
 - **The Exchange** — ten public-domain couplets from Mirza Ghalib, Mir Taqi Mir, Allama Iqbal, Bahadur Shah Zafar and Amir Khusrau. Each one has its Urdu text, transliteration, English translation and a feeling profile.
 - **Synthetic tape** — every couplet gets a mean-reverting price history around its model target. Ticks update live, and you can pause the tape.
 - **Feeling factors** — the text is read into six factors: **Ishq** (love), **Gham** (sorrow), **Josh** (spirit), **Falsafa** (thought), **Masti** (joy) and **Hijr** (separation).
-- **Sher Score** — a 0–100 reading built from theme intensity, breadth, signal density and form (line balance, vocabulary variety, rhyme echo). The model target is `48 + 1.65 × Sher Score` ASH.
+- **Sher Score** — a 0–100 reading built from theme intensity, breadth, signal density and form (line balance, rhyme echo, vocabulary variety). The model target is `48 + 1.65 × Sher Score` ASH.
 - **Paper trading** — buy and sell whole units at the simulated last price. Track cash, invested amount, equity and profit or loss. Your book is saved in `localStorage`.
 - **Verse Lab** — paste your own couplet in Urdu or Roman Urdu and run the same model on it. Everything happens in your browser.
 - **Method page** — the full toy methodology, formulas and limits, written out plainly.
@@ -84,10 +84,18 @@ Price histories are deterministic mean-reverting random walks seeded by ticker. 
 ```text
 .
 ├── index.html      # All three views and their static structure
-├── styles.css      # Ink-and-paper visual system and responsive layout
+├── styles.css      # Stylesheet entry that imports the five modules in styles/
+├── styles/
+│   ├── base.css        # Tokens, top bar, tape, layout and panel primitives
+│   ├── terminal.css    # Couplet paper, quant chart and exchange list
+│   ├── desk.css        # Order ticket, trading and portfolio
+│   ├── lab.css         # Verse Lab
+│   └── method.css      # Method view, footer, motion and responsive rules
 ├── data.js         # The ten couplets and their metadata
 ├── engine.js       # Lexicon, scoring, synthetic market and portfolio math
-├── app.js          # Rendering, chart, trading, Verse Lab and browser storage
+├── app.js          # Verse Lab, event wiring and boot
+├── app-core.js     # Shared state, helpers, tape, market list and verse rendering
+├── app-desk.js     # Quant chart, order ticket, paper trading and portfolio
 ├── server.mjs      # Tiny zero-dependency static server, used by npm start
 ├── favicon.svg
 ├── package.json

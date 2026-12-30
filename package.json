@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check data.js && node --check engine.js && node --check app.js"
+    "check": "node --check server.mjs && node --check data.js && node --check engine.js && node --check app-core.js && node --check app-desk.js && node --check app.js"
   },
   "engines": {
     "node": ">=18"
