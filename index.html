@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F0C">
+  <meta name="description" content="SherSense turns classic Urdu couplets into a playful quant market: score the feeling, watch a synthetic tape, and paper-trade shers.">
+  <title>SherSense — Some shers are blue chips</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Nastaliq+Urdu:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" data-view="terminal" aria-label="SherSense — open the terminal">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="12" fill="#F2E9D8"/>
+            <path d="M8 27.5L15 20.5L20 24.5L31 12.5" stroke="#131812" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="12.5" r="2.9" fill="#C4662E"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-word">sher<span class="brand-slash">/</span>sense</span>
+          <span class="brand-sub"><span class="brand-urdu" lang="ur" dir="rtl">شعر سینس</span><span>Poetry quant</span></span>
+        </span>
+      </button>
+
+      <nav class="main-nav" role="tablist" aria-label="Views">
+        <button type="button" class="nav-tab is-active" id="tab-terminal" role="tab" aria-selected="true" aria-controls="view-terminal" data-view="terminal">Terminal</button>
+        <button type="button" class="nav-tab" id="tab-lab" role="tab" aria-selected="false" aria-controls="view-lab" tabindex="-1" data-view="lab">Verse Lab</button>
+        <button type="button" class="nav-tab" id="tab-method" role="tab" aria-selected="false" aria-controls="view-method" tabindex="-1" data-view="method">Method</button>
+      </nav>
+
+      <div class="top-stats" aria-label="Paper portfolio summary">
+        <div class="top-stat"><span>Equity</span><strong id="top-equity">20,000 ASH</strong></div>
+        <div class="top-stat"><span>Cash</span><strong id="top-cash">20,000 ASH</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tape" id="tape" role="region" aria-label="Simulated market tape">
+    <div class="tape-label">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>Sim tape</span>
+      <span class="session-chip" id="session-chip">S 060</span>
+    </div>
+    <div class="tape-viewport">
+      <div class="tape-track" id="tape-track"></div>
+    </div>
+    <button type="button" class="tape-btn" id="pause-btn" data-action="toggle-market" aria-label="Pause simulated market">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+      <span id="pause-label">Pause</span>
+    </button>
+  </div>
+
+  <main id="main" class="site-main">
+    <noscript>
+      <p class="noscript">SherSense needs JavaScript for the scoring model and the market simulation.</p>
+    </noscript>
+
+    <!-- ============================== TERMINAL ============================== -->
+    <section class="view" id="view-terminal" role="tabpanel" aria-labelledby="tab-terminal" tabindex="-1">
+      <div class="wrap">
+        <header class="terminal-hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Urdu poetry × play-money quant</p>
+            <h1>Some shers are <em>blue chips.</em></h1>
+          </div>
+          <p class="hero-note">Ten classic couplets. Six feeling factors. One very fictional exchange. Read the verse, read the tape, and trade it with pretend ashrafis.</p>
+        </header>
+
+        <div class="terminal-grid">
+          <div class="col-center">
+            <article class="verse-card" id="verse-card" aria-label="Selected couplet"></article>
+
+            <section class="panel quant-panel" aria-label="Price chart and feeling factors">
+              <div class="chart-col">
+                <div class="chart-head">
+                  <div class="chart-title">
+                    <span class="eyebrow">Synthetic tape</span>
+                    <div class="chart-quote">
+                      <strong id="chart-price">—</strong>
+                      <span class="quote-unit">ASH</span>
+                      <span class="change-pill" id="chart-change">—</span>
+                    </div>
+                  </div>
+                  <div class="range-tabs" role="group" aria-label="Chart range">
+                    <button type="button" class="range-btn" data-action="timeframe" data-range="1D">1D</button>
+                    <button type="button" class="range-btn" data-action="timeframe" data-range="1W">1W</button>
+                    <button type="button" class="range-btn is-active" data-action="timeframe" data-range="1M">1M</button>
+                  </div>
+                </div>
+
+                <div class="chart-body">
+                  <div class="y-axis" id="y-axis" aria-hidden="true"></div>
+                  <div class="chart-plot" id="chart-plot">
+                    <svg id="price-chart" viewBox="0 0 640 230" preserveAspectRatio="none" role="img" aria-label="Synthetic price history"></svg>
+                    <div class="chart-dot" id="chart-dot" aria-hidden="true"></div>
+                    <div class="chart-cross" id="chart-cross" aria-hidden="true" hidden></div>
+                    <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+                  </div>
+                </div>
+
+                <div class="chart-foot">
+                  <div class="chart-foot-item"><span>Model target</span><strong id="chart-target">—</strong></div>
+                  <div class="chart-foot-item"><span>Gap to target</span><strong id="chart-gap">—</strong></div>
+                  <div class="chart-foot-note">Simulated prices. Not a forecast.</div>
+                </div>
+              </div>
+
+              <aside class="factor-col" aria-label="Sher Score and factor profile">
+                <div class="score-row">
+                  <div class="score-main">
+                    <span class="mini-label">Sher Score</span>
+                    <div class="score-number"><strong id="sher-score">—</strong><span>/100</span></div>
+                  </div>
+                  <span class="badge tone-gold" id="signal-badge">—</span>
+                </div>
+                <div class="factor-list" id="factor-bars"></div>
+                <p class="desk-note" id="desk-note"></p>
+              </aside>
+            </section>
+          </div>
+
+          <div class="col-market">
+            <section class="panel market-panel" aria-label="Listed shers">
+              <div class="panel-head">
+                <div><span class="eyebrow">The Exchange</span><h2>Listed shers</h2></div>
+                <span class="count-badge">10</span>
+              </div>
+              <div class="market-columns" aria-hidden="true"><span>Sher</span><span>1D</span><span>Last / Chg</span></div>
+              <div class="market-list" id="market-list"></div>
+              <p class="market-foot">Every price is synthetic. Every feeling is real.</p>
+            </section>
+          </div>
+
+          <div class="col-rail">
+            <section class="panel trade-panel" aria-label="Order ticket">
+              <div class="panel-head">
+                <div><span class="eyebrow">Order Ticket</span><h2>Trade desk</h2></div>
+                <span class="ticker-pill" id="ticket-ticker">GHLB</span>
+              </div>
+              <div class="ticket-quote">
+                <span>Last price</span>
+                <strong><span id="ticket-last">—</span> <small>ASH</small></strong>
+              </div>
+              <div class="qty-head"><label for="qty-input">Quantity</label><span>whole units</span></div>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-action="qty-step" data-step="-1" aria-label="Decrease quantity">−</button>
+                  <input id="qty-input" type="number" inputmode="numeric" min="1" max="999" step="1" value="5" autocomplete="off">
+                  <button type="button" data-action="qty-step" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <div class="qty-chips" role="group" aria-label="Quick quantities">
+                  <button type="button" data-action="qty-set" data-qty="1">1</button>
+                  <button type="button" data-action="qty-set" data-qty="5">5</button>
+                  <button type="button" data-action="qty-set" data-qty="10">10</button>
+                </div>
+              </div>
+              <div class="trade-actions">
+                <button type="button" class="trade-btn buy" id="buy-btn" data-action="buy">
+                  <span class="trade-btn-main">Buy <b id="buy-qty">5</b></span>
+                  <span class="trade-btn-sub" id="buy-sub">≈ 800 ASH</span>
+                </button>
+                <button type="button" class="trade-btn sell" id="sell-btn" data-action="sell">
+                  <span class="trade-btn-main">Sell <b id="sell-qty">5</b></span>
+                  <span class="trade-btn-sub" id="sell-sub">No position</span>
+                </button>
+              </div>
+              <p class="ticket-hint" id="ticket-hint">You hold 0 GHLB.</p>
+            </section>
+
+            <section class="panel portfolio-panel" aria-label="Paper portfolio">
+              <div class="panel-head">
+                <div><span class="eyebrow">Paper Portfolio</span><h2>Your book</h2></div>
+                <button type="button" class="text-btn" data-action="reset">Reset</button>
+              </div>
+              <div class="equity-box">
+                <span class="mini-label">Total equity</span>
+                <strong class="equity-value"><span id="portfolio-equity">20,000</span><small>ASH</small></strong>
+                <div class="equity-sub">
+                  <span class="badge tone-flat" id="portfolio-return">0.0%</span>
+                  <span id="portfolio-pnl" class="is-flat">0 ASH all time</span>
+                </div>
+              </div>
+              <div class="portfolio-meta">
+                <div><span>Cash</span><strong id="portfolio-cash">20,000 ASH</strong></div>
+                <div><span>Invested</span><strong id="portfolio-invested">0 ASH</strong></div>
+                <div><span>Positions</span><strong id="portfolio-count">0</strong></div>
+              </div>
+              <div class="positions" id="positions-list"></div>
+              <p class="portfolio-foot">Play money only. Saved in this browser.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== VERSE LAB ============================== -->
+    <section class="view" id="view-lab" role="tabpanel" aria-labelledby="tab-lab" tabindex="-1" hidden>
+      <div class="wrap narrow-wrap">
+        <header class="page-hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Verse Lab</p>
+            <h1>Bring your own <em>sher.</em></h1>
+          </div>
+          <p class="hero-note">Type or paste a couplet in Urdu or Roman Urdu. The model reads the words, not the reputation.</p>
+        </header>
+
+        <div class="lab-grid">
+          <section class="panel lab-input-panel" aria-label="Score a couplet">
+            <div class="panel-head">
+              <div><span class="eyebrow">Input</span><h2>Your couplet</h2></div>
+              <span class="local-chip">Runs locally</span>
+            </div>
+            <form id="lab-form" novalidate>
+              <label class="sr-only" for="lab-text">Couplet in Urdu or Roman Urdu</label>
+              <textarea id="lab-text" spellcheck="false" placeholder="یہاں اپنا شعر لکھیں…&#10;&#10;Or try Roman Urdu: dil-e-nadan tujhe hua kya hai / aakhir is dard ki dawa kya hai"></textarea>
+              <p class="field-hint">Two lines work best. Use a line break or <code>/</code> between the two lines.</p>
+              <p class="field-error" id="lab-error" role="alert" hidden></p>
+
+              <div class="lab-examples">
+                <span class="mini-label">Try an example</span>
+                <div class="example-chips">
+                  <button type="button" class="example-chip" data-action="lab-example" data-example="GHLB" data-script="urdu">Ghalib · Urdu</button>
+                  <button type="button" class="example-chip" data-action="lab-example" data-example="MIR" data-script="roman">Mir · Roman</button>
+                  <button type="button" class="example-chip" data-action="lab-example" data-example="KHUD" data-script="roman">Iqbal · Roman</button>
+                </div>
+              </div>
+
+              <div class="lab-actions">
+                <button type="submit" class="primary-btn">
+                  <span>Run the numbers</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button type="button" class="ghost-btn" data-action="lab-clear">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel lab-result-panel" id="lab-result-panel" aria-labelledby="lab-result-title">
+            <div id="lab-result"></div>
+          </section>
+        </div>
+        <p class="lab-disclaimer">An interpretive toy, not a verdict on poetry. Nothing you type leaves this page.</p>
+      </div>
+    </section>
+
+    <!-- ============================== METHOD ============================== -->
+    <section class="view" id="view-method" role="tabpanel" aria-labelledby="tab-method" tabindex="-1" hidden>
+      <div class="wrap narrow-wrap">
+        <header class="page-hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The Method</p>
+            <h1>Very serious finance. <em>Extremely serious poetry.</em></h1>
+          </div>
+          <p class="hero-note">SherSense is a toy model with real arithmetic. Here is exactly what it counts, what it ignores, and why the prices are fiction.</p>
+        </header>
+
+        <div class="method-grid">
+          <article class="panel method-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h2>Read the room</h2>
+            <p>A hand-written lexicon maps Urdu and Roman Urdu words into six feeling factors. A word can point to more than one feeling. Repeated words count more, up to a cap of five.</p>
+            <ul class="factor-legend">
+              <li><i style="background:#F08B7A"></i><b>Ishq</b><span class="urdu-mini" lang="ur" dir="rtl">عشق</span><small>love, desire: dil, ishq, mohabbat, khwahish</small></li>
+              <li><i style="background:#84A9FF"></i><b>Gham</b><span class="urdu-mini" lang="ur" dir="rtl">غم</span><small>sorrow, pain: gham, dard, rota, bimari</small></li>
+              <li><i style="background:#F2B84B"></i><b>Josh</b><span class="urdu-mini" lang="ur" dir="rtl">جوش</span><small>spirit, defiance: khudi, buland, taqdeer, imtihan</small></li>
+              <li><i style="background:#BFA8FF"></i><b>Falsafa</b><span class="urdu-mini" lang="ur" dir="rtl">فلسفہ</span><small>thought, big questions: jahan, haqiqat, jannat, dawa</small></li>
+              <li><i style="background:#86DBA5"></i><b>Masti</b><span class="urdu-mini" lang="ur" dir="rtl">مستی</span><small>joy, the garden: gul, baagh, khush, patta</small></li>
+              <li><i style="background:#F2A066"></i><b>Hijr</b><span class="urdu-mini" lang="ur" dir="rtl">ہجر</span><small>separation, waiting: hijr, yaad, ujre, tanhai</small></li>
+            </ul>
+          </article>
+
+          <article class="panel method-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h2>Score the feeling</h2>
+            <p>Each factor gets 10 points for silence, then 42, 64, 80, 90 or 97 as signals pile up. The <strong>Sher Score</strong> blends theme intensity, breadth, signal density and form: line balance, vocabulary variety and rhyme echo.</p>
+            <p>The score also sets a <strong>model target</strong> price. It is a reading of the words, not a review of the poet.</p>
+            <ul class="tier-list" aria-label="Score tiers">
+              <li><span class="tier-range">68+</span><strong>Blue chip</strong><small>Main board</small></li>
+              <li><span class="tier-range">60+</span><strong>Strong</strong><small>Confident</small></li>
+              <li><span class="tier-range">50+</span><strong>Solid</strong><small>Respectable</small></li>
+              <li><span class="tier-range">40+</span><strong>Speculative</strong><small>Early stage</small></li>
+              <li><span class="tier-range">&lt;40</span><strong>Penny sher</strong><small>Wildcard</small></li>
+            </ul>
+          </article>
+
+          <article class="panel method-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h2>Print a fake tape</h2>
+            <p>Each couplet gets a deterministic price history: a mean-reverting random walk around its model target, seeded by its ticker. Volatility rises when Ishq, Gham and Hijr are strong.</p>
+            <p>Live ticks are gentler versions of the same process. The signal compares the last price with the target: far below is <strong>Buy</strong>, far above is <strong>Pricey</strong>. There is no real market behind any of it.</p>
+          </article>
+
+          <article class="panel method-card">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h2>Trade pretend money</h2>
+            <p>You start with 20,000 ashrafis (ASH), the old gold coin. Buy and sell whole units at the simulated last price. There are no fees, no leverage and no counterparty to upset.</p>
+            <p>Equity is cash plus the market value of your positions. Your book is saved in this browser with localStorage. Reset clears it whenever you want a fresh start.</p>
+          </article>
+        </div>
+
+        <div class="panel formula-card">
+          <div class="formula-head">
+            <span class="eyebrow">The fine print</span>
+            <span class="mono-chip">engine.js</span>
+          </div>
+          <pre><code>SHER SCORE   = 0.30·top factor + 0.18·top-three avg + 0.12·factor avg
+             + 0.16·signal density + 0.24·form score
+
+MODEL TARGET = 48 + 1.65 × SHER SCORE              (ASH)
+
+SIGNAL       = last price vs model target
+               below by more than 10%  → Strong buy
+               below by 3% to 10%      → Buy
+               within ±3%              → Hold
+               above by 3% to 10%      → Pricey
+               above by more than 10%  → Overpriced</code></pre>
+        </div>
+
+        <div class="method-bottom">
+          <article class="limits-note">
+            <span class="eyebrow">What it cannot do</span>
+            <h2>It counts words. It cannot hear a ghazal.</h2>
+            <p>A great sher with simple words can score low. A weak sher with the right keywords can score high. Urdu is vast, and this lexicon is small. Treat the readout as a playful first opinion, never as a verdict on poetry or a reason to spend real money.</p>
+          </article>
+          <div class="method-cta">
+            <span class="mini-label">Keep exploring</span>
+            <button type="button" class="primary-btn" data-view="terminal">Open the terminal</button>
+            <button type="button" class="ghost-btn" data-view="lab">Score a verse</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">sher<span>/</span>sense</div>
+        <p>A toy market for real poetry. No real money, no financial advice, and no opinion on your love life.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-view="terminal">Terminal</button>
+        <button type="button" data-view="lab">Verse Lab</button>
+        <button type="button" data-view="method">Method</button>
+        <a href="https://github.com/asmirrr/shersense" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="wrap footer-fine">
+      Couplets by Mirza Ghalib, Mir Taqi Mir, Allama Iqbal, Bahadur Shah Zafar and Amir Khusrau. Translations are interpretive. Built with vanilla JavaScript, zero dependencies and undue affection for the ghazal.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
